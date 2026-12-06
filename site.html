@@ -1,0 +1,1368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisii University | Student Registration Portal</title>
+
+<style>
+:root {
+    --navy: #142b43;
+    --deep: #0b1c2d;
+    --blue: #24465d;
+    --gold: #c5a46d;
+    --gold-light: #e4c995;
+    --sage: #78917d;
+    --ivory: #f3efe5;
+    --cream: #e9e2d3;
+    --text: #263746;
+    --muted: #75818a;
+    --white: #ffffff;
+    --border: #ded8ca;
+    --success: #34775a;
+    --danger: #a94444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 35px 18px;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(197,164,109,0.20), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(120,145,125,0.19), transparent 35%),
+        linear-gradient(135deg, #e7e0d2, #d9e0dc, #eee8dc);
+}
+
+/* BACKGROUND DECORATION */
+.background-decoration {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(197,164,109,0.10);
+    z-index: -1;
+    filter: blur(2px);
+}
+
+.decoration-one {
+    top: -90px;
+    right: -70px;
+}
+
+.decoration-two {
+    bottom: -100px;
+    left: -80px;
+    width: 350px;
+    height: 350px;
+    background: rgba(36,70,93,0.10);
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: rgba(243,239,229,0.96);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 65px rgba(11,28,45,0.16);
+    border: 1px solid rgba(255,255,255,0.65);
+}
+
+/* HEADER */
+header {
+    position: relative;
+    text-align: center;
+    padding: 45px 20px 38px;
+    color: var(--white);
+    background:
+        linear-gradient(125deg, rgba(11,28,45,0.98), rgba(36,70,93,0.96));
+    border-bottom: 5px solid var(--gold);
+}
+
+.header-top-line {
+    width: 75px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 20px;
+    margin: 0 auto 18px;
+}
+
+header h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+header .subtitle {
+    color: var(--gold-light);
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+header .tagline {
+    font-size: 13px;
+    color: #d4dce1;
+    letter-spacing: 1px;
+}
+
+/* HEADER BADGE */
+.portal-badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 20px;
+    border: 1px solid rgba(228,201,149,0.55);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* MARQUEE */
+.marquee {
+    background: #203e51;
+    color: var(--gold-light);
+    padding: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: moveText 23s linear infinite;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+@keyframes moveText {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+/* MAIN CONTENT */
+main {
+    padding: 35px;
+}
+
+.intro-card {
+    background: linear-gradient(120deg, #e5e9df, #eee7d8);
+    border-left: 5px solid var(--gold);
+    padding: 20px 23px;
+    border-radius: 14px;
+    margin-bottom: 32px;
+}
+
+.intro-card h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.intro-card p {
+    color: #65736f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.heading-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    background: var(--navy);
+    font-size: 17px;
+}
+
+/* FIELDSETS */
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #eee9de;
+    box-shadow: 0 5px 16px rgba(20,43,67,0.035);
+}
+
+legend {
+    padding: 0 12px;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.required {
+    color: #a94444;
+}
+
+/* INPUTS */
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid #d2cbbb;
+    outline: none;
+    background: #faf8f2;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #9aa19d;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(197,164,109,0.15);
+}
+
+select {
+    cursor: pointer;
+}
+
+/* MAIN BUTTONS */
+.main-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 15px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 23px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(11,28,45,0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #203e51, #142b43);
+    color: white;
+    min-width: 230px;
+}
+
+.btn-clear {
+    background: #e6d5b6;
+    color: #493b27;
+    min-width: 180px;
+}
+
+#formMessage {
+    min-height: 22px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* RECORDS SECTION */
+.records-section {
+    margin-top: 45px;
+    padding: 25px;
+    background: #eae5d9;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+}
+
+.records-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin: -10px 0 23px;
+}
+
+.records-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 230px;
+}
+
+.search-box input {
+    background: #faf8f2;
+    border-radius: 12px;
+}
+
+.record-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-export {
+    background: var(--sage);
+    color: white;
+}
+
+.btn-print {
+    background: var(--navy);
+    color: white;
+}
+
+/* TABLE */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 13px;
+    border: 1px solid #d9d2c3;
+    background: #faf8f2;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(120deg, var(--deep), var(--blue));
+    color: white;
+}
+
+th {
+    padding: 16px 13px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 13px;
+    font-size: 12px;
+    border-bottom: 1px solid #e4dfd4;
+    color: #3e4c54;
+}
+
+tbody tr:nth-child(even) {
+    background: #f0ede5;
+}
+
+tbody tr:hover {
+    background: #e8e2d4;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.no-records {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+/* =====================================
+   PROFESSIONAL UNIVERSITY FOOTER
+===================================== */
+
+.university-footer {
+    position: relative;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(197,164,109,0.10), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(120,145,125,0.12), transparent 30%),
+        linear-gradient(135deg, #091827, #142b43 55%, #203e51);
+    color: #e8edf0;
+    padding: 0 35px;
+    margin-top: 45px;
+    overflow: hidden;
+}
+
+.footer-top-line {
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #78917d,
+        #e4c995,
+        #c5a46d,
+        #78917d
+    );
+    margin: 0 -35px 42px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 1.3fr;
+    gap: 35px;
+    padding-bottom: 38px;
+}
+
+.footer-column h3 {
+    color: #e4c995;
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    margin-bottom: 23px;
+    position: relative;
+}
+
+.footer-column h3::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: #c5a46d;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+/* UNIVERSITY BRAND */
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid #c5a46d;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e4c995;
+    font-size: 19px;
+    font-weight: 900;
+    background: rgba(197,164,109,0.10);
+}
+
+.footer-brand h2 {
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.footer-brand span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #e4c995;
+}
+
+.footer-description {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #c0cbd2;
+    max-width: 310px;
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 9px 13px;
+    border: 1px solid rgba(120,145,125,0.4);
+    border-radius: 30px;
+    background: rgba(120,145,125,0.10);
+    color: #c5d7c9;
+    font-size: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8dc69a;
+    box-shadow: 0 0 8px #8dc69a;
+}
+
+/* FOOTER LINKS */
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 14px;
+    color: #c0cbd2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #c0cbd2;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #e4c995;
+    padding-left: 5px;
+}
+
+/* DEVELOPER INFORMATION */
+
+.developer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 23px;
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-label {
+    color: #9cabb4;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+}
+
+.developer-info strong {
+    color: #f0d69f;
+    font-size: 13px;
+    letter-spacing: 1.1px;
+}
+
+.support-info {
+    border-color: rgba(197,164,109,0.25);
+}
+
+.developer-tagline {
+    color: #aab9c1;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+}
+
+/* JANS TECH ANIMATION */
+
+#jans-tech {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    animation: jansFooterAnimation 3s ease-in-out infinite;
+}
+
+@keyframes jansFooterAnimation {
+    0% {
+        color: #e4c995;
+        text-shadow: 0 0 7px #e4c995;
+    }
+
+    25% {
+        color: #55d7f2;
+        text-shadow: 0 0 10px #55d7f2;
+    }
+
+    50% {
+        color: #80dfa0;
+        text-shadow: 0 0 10px #80dfa0;
+    }
+
+    75% {
+        color: #ff9db8;
+        text-shadow: 0 0 10px #ff9db8;
+    }
+
+    100% {
+        color: #e4c995;
+        text-shadow: 0 0 7px #e4c995;
+    }
+}
+
+/* FOOTER DIVIDER */
+
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(228,201,149,0.65),
+        transparent
+    );
+}
+
+/* BOTTOM COPYRIGHT */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 23px 0;
+}
+
+.footer-bottom-left p {
+    color: #e5e9ec;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.footer-bottom-left span {
+    color: #94a4ae;
+    font-size: 10px;
+}
+
+.footer-bottom-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #c4cdd2;
+    font-size: 10px;
+}
+
+.footer-separator {
+    color: #c5a46d;
+    font-size: 9px;
+}
+
+/* RESPONSIVE FOOTER */
+
+@media(max-width: 950px) {
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .university-footer {
+        padding: 0 20px;
+    }
+
+    .footer-top-line {
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-bottom-right {
+        gap: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-decoration decoration-one"></div>
+<div class="background-decoration decoration-two"></div>
+
+<div class="container">
+
+    <!-- UNIVERSITY HEADER -->
+    <header>
+        <div class="header-top-line"></div>
+
+        <h1>KISII UNIVERSITY</h1>
+
+        <p class="subtitle">STUDENT REGISTRATION PORTAL</p>
+
+        <p class="tagline">
+            Excellence in Education, Research and Innovation
+        </p>
+
+        <div class="portal-badge">
+            OFFICIAL STUDENT REGISTRATION SYSTEM
+        </div>
+    </header>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <span>
+            WELCOME TO KISII UNIVERSITY STUDENT REGISTRATION PORTAL
+            &nbsp; ◆ &nbsp;
+            REGISTER YOUR ACADEMIC DETAILS ACCURATELY
+            &nbsp; ◆ &nbsp;
+            BUILD YOUR FUTURE WITH EXCELLENCE
+        </span>
+    </div>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <div class="intro-card">
+            <h2>Student Registration</h2>
+            <p>
+                Welcome to the Kisii University Student Registration Portal.
+                Please provide accurate personal, academic and contact
+                information in the fields below. Ensure all required
+                information is completed before submitting your registration.
+            </p>
+        </div>
+
+        <h2 class="section-heading">
+            <span class="heading-icon">01</span>
+            Registration Details
+        </h2>
+
+        <form id="registrationForm">
+
+            <!-- PERSONAL INFORMATION -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullname">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="fullname" name="fullname"
+                               placeholder="Enter your full name"
+                               autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regno">
+                            Registration Number <span class="required">*</span>
+                        </label>
+                        <input type="text" id="regno" name="regno"
+                               placeholder="e.g. BIT/001/2026"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">
+                            Gender <span class="required">*</span>
+                        </label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">
+                            Date of Birth <span class="required">*</span>
+                        </label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="county">
+                            County <span class="required">*</span>
+                        </label>
+                        <select id="county" name="county" required>
+                            <option value="">Select County</option>
+                            <option>Baringo</option>
+                            <option>Bomet</option>
+                            <option>Bungoma</option>
+                            <option>Busia</option>
+                            <option>Elgeyo Marakwet</option>
+                            <option>Embu</option>
+                            <option>Garissa</option>
+                            <option>Homa Bay</option>
+                            <option>Isiolo</option>
+                            <option>Kajiado</option>
+                            <option>Kakamega</option>
+                            <option>Kericho</option>
+                            <option>Kiambu</option>
+                            <option>Kilifi</option>
+                            <option>Kirinyaga</option>
+                            <option>Kisii</option>
+                            <option>Kisumu</option>
+                            <option>Kitui</option>
+                            <option>Kwale</option>
+                            <option>Laikipia</option>
+                            <option>Lamu</option>
+                            <option>Machakos</option>
+                            <option>Makueni</option>
+                            <option>Mandera</option>
+                            <option>Marsabit</option>
+                            <option>Meru</option>
+                            <option>Migori</option>
+                            <option>Mombasa</option>
+                            <option>Murang'a</option>
+                            <option>Nairobi</option>
+                            <option>Nakuru</option>
+                            <option>Nandi</option>
+                            <option>Narok</option>
+                            <option>Nyamira</option>
+                            <option>Nyandarua</option>
+                            <option>Nyeri</option>
+                            <option>Samburu</option>
+                            <option>Siaya</option>
+                            <option>Taita Taveta</option>
+                            <option>Tana River</option>
+                            <option>Tharaka Nithi</option>
+                            <option>Trans Nzoia</option>
+                            <option>Turkana</option>
+                            <option>Uasin Gishu</option>
+                            <option>Vihiga</option>
+                            <option>Wajir</option>
+                            <option>West Pokot</option>
+                        </select>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- ACADEMIC INFORMATION -->
+            <fieldset>
+                <legend>Academic Information</legend>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="course">
+                            Course / Programme <span class="required">*</span>
+                        </label>
+                        <select id="course" name="course" required>
+                            <option value="">Select Course</option>
+                            <option>Bachelor of Science in Information Technology</option>
+                            <option>Bachelor of Computer Science</option>
+                            <option>Bachelor of Education</option>
+                            <option>Bachelor of Commerce</option>
+                            <option>Bachelor of Business Administration</option>
+                            <option>Bachelor of Science in Nursing</option>
+                            <option>Bachelor of Science in Agriculture</option>
+                            <option>Diploma in Information Technology</option>
+                            <option>Diploma in Business Management</option>
+                            <option>Diploma in Education</option>
+                            <option>Certificate in Information Technology</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">
+                            Year of Study <span class="required">*</span>
+                        </label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year of Study</option>
+                            <option value="Year 1">Year 1</option>
+                            <option value="Year 2">Year 2</option>
+                            <option value="Year 3">Year 3</option>
+                            <option value="Year 4">Year 4</option>
+                        </select>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- CONTACT INFORMATION -->
+            <fieldset>
+                <legend>Contact Information</legend>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="telephone">
+                            Telephone Number <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="telephone" name="telephone"
+                               placeholder="e.g. 0712345678"
+                               pattern="(\+254|0)[17][0-9]{8}"
+                               title="Enter a valid Kenyan phone number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            Email Address <span class="required">*</span>
+                        </label>
+                        <input type="email" id="email" name="email"
+                               placeholder="example@email.com"
+                               autocomplete="email" required>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- MAIN FORM ACTIONS ONLY -->
+            <div id="formMessage" role="status"></div>
+
+            <div class="main-actions">
+                <button type="submit" class="btn-submit">
+                    Submit Complete Registration
+                </button>
+
+                <button type="reset" class="btn-clear">
+                    Clear Entire Form
+                </button>
+            </div>
+
+        </form>
+
+        <!-- STUDENT RECORDS -->
+        <section class="records-section">
+
+            <h2 class="section-heading">
+                <span class="heading-icon">02</span>
+                Student Records
+            </h2>
+
+            <p class="records-description">
+                View, search, print and export registered student information.
+            </p>
+
+            <div class="records-tools">
+
+                <div class="search-box">
+                    <input type="search" id="searchInput"
+                           placeholder="Search by name or registration number...">
+                </div>
+
+                <div class="record-buttons">
+                    <button type="button" class="btn-export"
+                            onclick="exportCSV()">
+                        Export Records
+                    </button>
+
+                    <button type="button" class="btn-print"
+                            onclick="printRecords()">
+                        Print Records
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table id="studentsTable">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Full Name</th>
+                            <th>Registration Number</th>
+                            <th>Gender</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Telephone</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsTableBody">
+
+                        <tr>
+                            <td>1</td>
+                            <td>Carol Mwolobi</td>
+                            <td>BIT/001/2026</td>
+                            <td>Male</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                            <td>Year 1</td>
+                            <td>0712345678</td>
+                            <td>carol@example.com</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Javanson Wamjala</td>
+                            <td>BIT/002/2026</td>
+                            <td>Male</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                            <td>Year 1</td>
+                            <td>0723456789</td>
+                            <td>javanson@example.com</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Clenis Mutoro</td>
+                            <td>BIT/003/2026</td>
+                            <td>Female</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                            <td>Year 1</td>
+                            <td>0734567890</td>
+                            <td>clenis@example.com</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+   <footer class="university-footer">
+
+    <div class="footer-top-line"></div>
+
+    <div class="footer-content">
+
+        <!-- UNIVERSITY IDENTITY -->
+        <div class="footer-column footer-about">
+            <div class="footer-brand">
+                <div class="footer-logo">KU</div>
+                <div>
+                    <h2>KISII UNIVERSITY</h2>
+                    <span>STUDENT REGISTRATION PORTAL</span>
+                </div>
+            </div>
+
+            <p class="footer-description">
+                A digital student registration platform designed to
+                support efficient student information management,
+                academic administration and institutional service delivery.
+            </p>
+
+            <div class="footer-status">
+                <span class="status-dot"></span>
+                Student Registration System
+            </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+            <h3>QUICK ACCESS</h3>
+            <ul class="footer-links">
+                <li><a href="#registrationForm">Student Registration</a></li>
+                <li><a href="#studentsTable">Student Records</a></li>
+                <li><a href="#fullname">Personal Information</a></li>
+                <li><a href="#course">Academic Information</a></li>
+                <li><a href="#telephone">Contact Information</a></li>
+            </ul>
+        </div>
+
+        <!-- PORTAL INFORMATION -->
+        <div class="footer-column">
+            <h3>PORTAL INFORMATION</h3>
+            <ul class="footer-links">
+                <li>Student Registration</li>
+                <li>Academic Records Management</li>
+                <li>Student Information Services</li>
+                <li>Registration Data Processing</li>
+                <li>Digital Administration</li>
+            </ul>
+        </div>
+
+        <!-- DEVELOPER DETAILS -->
+        <div class="footer-column developer-column">
+            <h3>DEVELOPMENT & SUPPORT</h3>
+
+            <div class="developer-info">
+                <span class="footer-label">DESIGNED & DEVELOPED BY</span>
+                <strong>JAVANSON MWOLOBI</strong>
+            </div>
+
+            <div class="developer-info support-info">
+                <span class="footer-label">MAINTAINED & SUPPORTED BY</span>
+                <strong id="jans-tech">JANS TECH</strong>
+            </div>
+
+            <p class="developer-tagline">
+                Technology • Innovation • Digital Solutions
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER DIVIDER -->
+    <div class="footer-divider"></div>
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+
+        <div class="footer-bottom-left">
+            <p>
+                &copy; <span id="copyrightYear"></span>
+                Kisii University Student Registration Portal.
+            </p>
+            <span>All Rights Reserved.</span>
+        </div>
+
+        <div class="footer-bottom-right">
+            <span>Designed for Digital Excellence</span>
+            <span class="footer-separator">◆</span>
+            <span>Powered by Innovation</span>
+        </div>
+
+    </div>
+
+</footer>
+
+</div>
+
+
+<script>
+
+// CURRENT YEAR
+document.getElementById("copyrightYear").textContent =
+    new Date().getFullYear();
+
+
+// FORM ELEMENTS
+const registrationForm = document.getElementById("registrationForm");
+const tableBody = document.getElementById("studentsTableBody");
+const formMessage = document.getElementById("formMessage");
+
+
+// DISPLAY MESSAGE
+function showMessage(message, color = "#34775a") {
+    formMessage.textContent = message;
+    formMessage.style.color = color;
+}
+
+
+// SUBMIT COMPLETE REGISTRATION
+registrationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!registrationForm.checkValidity()) {
+        registrationForm.reportValidity();
+        return;
+    }
+
+    // GET FORM VALUES
+    const fullname = document.getElementById("fullname").value.trim();
+    const regno = document.getElementById("regno").value.trim();
+    const gender = document.getElementById("gender").value;
+    const dob = document.getElementById("dob").value;
+    const county = document.getElementById("county").value;
+    const course = document.getElementById("course").value;
+    const year = document.getElementById("year").value;
+    const telephone = document.getElementById("telephone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    // CHECK DUPLICATE REGISTRATION NUMBER, NAME AND EMAIL
+    const existingRows = Array.from(tableBody.querySelectorAll("tr"));
+
+    const duplicate = existingRows.some(row => {
+
+        const cells = row.querySelectorAll("td");
+
+        if (cells.length < 8) return false;
+
+        return (
+            cells[1].textContent.trim().toLowerCase() === fullname.toLowerCase() ||
+            cells[2].textContent.trim().toLowerCase() === regno.toLowerCase() ||
+            cells[7].textContent.trim().toLowerCase() === email.toLowerCase()
+        );
+
+    });
+
+    if (duplicate) {
+        showMessage(
+            "A student with this name, registration number or email already exists.",
+            "#a94444"
+        );
+        return;
+    }
+
+    // CREATE NEW TABLE ROW
+    const row = document.createElement("tr");
+
+    const studentData = [
+        tableBody.querySelectorAll("tr").length + 1,
+        fullname,
+        regno,
+        gender,
+        course,
+        year,
+        telephone,
+        email
+    ];
+
+    studentData.forEach(value => {
+
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+
+    });
+
+    tableBody.appendChild(row);
+
+    // RESET FORM
+    registrationForm.reset();
+
+    showMessage("Registration completed successfully!");
+
+    // RESET SEARCH
+    document.getElementById("searchInput").value = "";
+
+    // SHOW ALL RECORDS
+    Array.from(tableBody.querySelectorAll("tr")).forEach(row => {
+        row.style.display = "";
+    });
+
+});
+
+
+// CLEAR ENTIRE FORM
+registrationForm.addEventListener("reset", function() {
+
+    setTimeout(() => {
+        showMessage("Registration form cleared.", "#a94444");
+    }, 0);
+
+});
+
+
+// SEARCH STUDENTS
+document.getElementById("searchInput").addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase().trim();
+
+    const rows = tableBody.querySelectorAll("tr");
+
+    rows.forEach(row => {
+
+        const name = row.cells[1].textContent.toLowerCase();
+        const regno = row.cells[2].textContent.toLowerCase();
+
+        row.style.display =
+            name.includes(searchValue) || regno.includes(searchValue)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+
+// EXPORT STUDENT RECORDS TO CSV
+function exportCSV() {
+
+    const rows = tableBody.querySelectorAll("tr");
+
+    if (rows.length === 0) {
+        alert("No student records available.");
+        return;
+    }
+
+    let csv = [];
+
+    const headers = [
+        "No.",
+        "Full Name",
+        "Registration Number",
+        "Gender",
+        "Course",
+        "Year",
+        "Telephone",
+        "Email"
+    ];
+
+    csv.push(headers.join(","));
+
+    rows.forEach(row => {
+
+        const cells = Array.from(row.querySelectorAll("td"));
+
+        if (cells.length < 8) return;
+
+        const values = cells.map(cell => {
+            return '"' + cell.textContent.replace(/"/g, '""') + '"';
+        });
+
+        csv.push(values.join(","));
+
+    });
+
+    const blob = new Blob(
+        [csv.join("\n")],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Kisii_University_Student_Records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// PRINT STUDENT RECORDS
+function printRecords() {
+    window.print();
+}
+
+</script>
+
+</body>
+</html>
